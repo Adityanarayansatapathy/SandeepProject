@@ -1,0 +1,125 @@
+server:
+  port: 8083
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: StartBusiness Platform
+  
+  # Database Configuration
+  datasource:
+    url: jdbc:mysql://localhost:3306/startup_business?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: adi123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    defer-datasource-initialization: true
+ 
+      
+  # CORS Configuration
+  web:
+    cors:
+      allowed-origins: "http://localhost:3000,http://127.0.0.1:3000"
+      allowed-methods: "GET,POST,PUT,DELETE,OPTIONS"
+      allowed-headers: "*"
+      allow-credentials: true
+
+  # Mail Configuration
+  mail:
+    username: e-101@projectontrack.net
+    host: mail.projectontrack.net
+    password: DBMWfl4n1#OH
+    port: 587
+    properties:
+      mail:
+        smtp:
+          ssl:
+            checkserveridentity: false
+          starttls:
+            auth: true
+            connectiontimeout: 5000
+            enable: true
+            required: true
+            timeout: 10000
+            writetimeout: 5000
+
+# JWT Configuration
+jwt:
+  secret: mySecretKey123456789012345678901234567890
+  expiration: 86400000 # 24 hours in milliseconds
+  
+# Logging Configuration
+logging:
+  level:
+    com.startbusiness: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# Management endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+---
+# Development Profile
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+---
+# Production Profile
+spring:
+  config:
+    activate:
+      on-profile: prod
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: your_email@gmail.com       # 🔹 Replace with your email
+    password: your_app_password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+logging:
+  level:
+    com.startbusiness: INFO
+    org.springframework.security: WARN
+    org.springframework.web: WARN
