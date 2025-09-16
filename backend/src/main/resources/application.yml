@@ -34,24 +34,8 @@ spring:
       allowed-headers: "*"
       allow-credentials: true
 
-  # Mail Configuration
-  mail:
-    username: e-101@projectontrack.net
-    host: mail.projectontrack.net
-    password: DBMWfl4n1#OH
-    port: 587
-    properties:
-      mail:
-        smtp:
-          ssl:
-            checkserveridentity: false
-          starttls:
-            auth: true
-            connectiontimeout: 5000
-            enable: true
-            required: true
-            timeout: 10000
-            writetimeout: 5000
+
+
 
 # JWT Configuration
 jwt:
